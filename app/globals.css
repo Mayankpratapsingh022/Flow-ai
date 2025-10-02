@@ -24,3 +24,65 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* React Flow custom styles for layer management */
+/* Create stacking contexts for proper layering */
+.react-flow__viewport {
+  position: relative;
+}
+
+/* Edges appear at the bottom layer - use very low z-index */
+.react-flow__edge {
+  z-index: 1 !important;
+  position: relative;
+}
+
+/* Frames appear above edges but below other nodes */
+.react-flow__node.frame-node {
+  z-index: 10 !important;
+  position: relative;
+  transform: translateZ(0); /* Force new stacking context */
+}
+
+/* Regular nodes appear above frames and edges */
+.react-flow__node.regular-node {
+  z-index: 15 !important;
+  position: relative;
+  transform: translateZ(0); /* Force new stacking context */
+}
+
+/* Selected elements get highest priority */
+.react-flow__node.selected {
+  z-index: 20 !important;
+}
+
+.react-flow__edge.selected {
+  z-index: 5 !important; /* Even selected edges should be below frames */
+}
+
+/* Additional specificity to ensure proper layering */
+.react-flow__viewport .react-flow__edge {
+  z-index: 1 !important;
+}
+
+.react-flow__viewport .react-flow__node.frame-node {
+  z-index: 10 !important;
+}
+
+.react-flow__viewport .react-flow__node.regular-node {
+  z-index: 15 !important;
+}
+
+/* Force edges to be behind frames with more specific selectors */
+.react-flow__node.frame-node ~ .react-flow__edge {
+  z-index: 1 !important;
+}
+
+/* Ensure all edges are behind all frames */
+.react-flow__node[data-id*="frame"] {
+  z-index: 10 !important;
+}
+
+.react-flow__edge[data-id*="edge"] {
+  z-index: 1 !important;
+}
